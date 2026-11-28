@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <title>Tournaments | Cue Club</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="app-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="dashboard-home" href="index.html"><span class="brand-mark">C</span><span>Cue Club</span></a>
+      <div class="header-user">
+        <span class="member-greeting">Welcome, <strong id="tournament-user-name">Member</strong></span>
+        <button id="logout-button" class="btn btn-outline-dark btn-sm logout-button" type="button"><i class="bi bi-box-arrow-right"></i><span>Sign out</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container user-main tournament-main">
+    <section class="tournament-welcome">
+      <div><span class="eyebrow text-green">CUE CLUB EVENTS</span><h1>Snooker <span>tournaments</span></h1><p>Join the next club tournament and play for the frame.</p></div>
+      <span class="heading-icon"><i class="bi bi-trophy"></i></span>
+    </section>
+    <nav class="member-nav" aria-label="Dashboard navigation">
+      <a id="dashboard-link" href="index.html"><i class="bi bi-house"></i> Dashboard</a>
+      <a href="#tournament-list"><i class="bi bi-trophy"></i> Tournaments</a>
+    </nav>
+    <div id="tournament-message" class="alert d-none mt-4" role="alert"></div>
+
+    <section class="panel-card tournament-create-card d-none" id="tournament-create-panel">
+      <div class="panel-heading">
+        <div><span class="eyebrow text-green">CLUB OPERATIONS</span><h2>Create a tournament</h2></div>
+        <span class="heading-icon"><i class="bi bi-calendar2-plus"></i></span>
+      </div>
+      <p class="panel-intro">Publish a tournament for members to discover and register for.</p>
+      <form id="tournament-form" class="tournament-form">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="tournament-name">Tournament name</label>
+            <input class="form-control" id="tournament-name" name="name" maxlength="120" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="tournament-start">Start date and time</label>
+            <input class="form-control" id="tournament-start" name="startAt" type="datetime-local" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="tournament-limit">Player limit</label>
+            <input class="form-control" id="tournament-limit" name="playerLimit" type="number" min="2" max="64" value="16" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="tournament-description">Description <span class="optional-label">optional</span></label>
+            <textarea class="form-control tournament-description-input" id="tournament-description" name="description" maxlength="2000"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-club mt-3" type="submit"><i class="bi bi-plus-lg"></i> Create tournament</button>
+      </form>
+    </section>
+
+    <section class="tournament-list-section" id="tournament-list">
+      <div class="tournament-list-heading">
+        <div><span class="eyebrow text-green">OPEN TABLE</span><h2>Tournaments at the club</h2></div>
+      </div>
+      <div id="tournament-list-items" class="tournament-grid" aria-live="polite">
+        <div class="loading-state"><span class="spinner-border spinner-border-sm" role="status"></span> Loading tournaments…</div>
+      </div>
+    </section>
+    <footer class="app-footer"><span>© <span id="year"></span> Cue Club</span><span>Good games. Good company.</span></footer>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/tournaments.js"></script>
+</body>
+</html>

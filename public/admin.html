@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <title>Club management | Cue Club</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="app-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="admin.html"><span class="brand-mark">C</span><span>Cue Club <span class="brand-sub">/ STAFF</span></span></a>
+      <div class="header-user">
+        <span class="member-greeting">Welcome, <strong id="admin-name">Admin</strong></span>
+        <button id="logout-button" class="btn btn-outline-dark btn-sm logout-button" type="button"><i class="bi bi-box-arrow-right"></i><span>Sign out</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container admin-main">
+    <section class="admin-welcome">
+      <div><span class="eyebrow text-green">CLUB OPERATIONS</span><h1>Good evening,<br><span id="admin-first-name">Admin</span>.</h1><p>Here's what's happening at the club today.</p></div>
+      <div class="admin-date"><i class="bi bi-calendar3"></i><span id="today-label"></span></div>
+    </section>
+    <nav class="member-nav admin-nav" aria-label="Admin navigation">
+      <a href="#booking-panel"><i class="bi bi-calendar2-check"></i> Bookings</a>
+      <a href="/tournaments.html"><i class="bi bi-trophy"></i> Tournaments</a>
+      <a href="#admin-feedback-section"><i class="bi bi-chat-left-text"></i> Feedback</a>
+    </nav>
+    <div id="admin-message" class="alert d-none" role="alert"></div>
+
+    <section class="row g-3 stats-row" aria-label="Booking summary">
+      <div class="col-md-4"><div class="stat-card"><div class="stat-icon stat-pending"><i class="bi bi-hourglass-split"></i></div><div><span>Needs review</span><strong id="pending-count">—</strong></div><span class="stat-caption">pending requests</span></div></div>
+      <div class="col-md-4"><div class="stat-card"><div class="stat-icon stat-approved"><i class="bi bi-check2"></i></div><div><span>On the calendar</span><strong id="approved-count">—</strong></div><span class="stat-caption">approved sessions</span></div></div>
+      <div class="col-md-4"><div class="stat-card"><div class="stat-icon stat-tables"><i class="bi bi-bullseye"></i></div><div><span>In play</span><strong id="active-table-count">—</strong></div><span class="stat-caption">active tables</span></div></div>
+    </section>
+
+    <div class="row g-4 admin-content-row">
+      <section class="col-lg-8">
+        <div class="panel-card admin-bookings-card" id="booking-panel">
+          <div class="panel-heading admin-list-heading">
+            <div><span class="eyebrow text-green">THE CLUB CALENDAR</span><h2>Booking requests</h2></div>
+            <select id="booking-filter" class="form-select form-select-sm filter-select" aria-label="Filter bookings">
+              <option value="all">All requests</option><option value="pending">Needs review</option><option value="approved">Approved</option><option value="rejected">Declined</option>
+            </select>
+          </div>
+          <div id="admin-bookings" class="admin-booking-list" aria-live="polite">
+            <div class="loading-state"><span class="spinner-border spinner-border-sm" role="status"></span> Loading requests…</div>
+          </div>
+        </div>
+      </section>
+      <aside class="col-lg-4">
+        <div class="panel-card table-manager-card">
+          <div class="panel-heading"><div><span class="eyebrow text-green">THE FLOOR PLAN</span><h2>Tables</h2></div><span class="heading-icon"><i class="bi bi-grid-3x3-gap"></i></span></div>
+          <p class="panel-intro">Manage which tables members can request.</p>
+          <form id="add-table-form" class="add-table-form">
+            <label class="form-label" for="table-name">Add a table</label>
+            <input id="table-name" class="form-control" name="name" maxlength="80" placeholder="e.g. Table 4" required>
+            <label class="form-label mt-3" for="table-description">Short description <span class="optional-label">optional</span></label>
+            <input id="table-description" class="form-control" name="description" maxlength="255" placeholder="Tournament-size table">
+            <button class="btn btn-club w-100 mt-3" type="submit"><i class="bi bi-plus-lg"></i> Add table</button>
+          </form>
+          <div class="table-list-title"><span>TABLE DIRECTORY</span><span id="table-total"></span></div>
+          <div id="table-list" class="table-list" aria-live="polite">
+            <div class="loading-state">Loading tables…</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section class="panel-card admin-feedback-card" id="admin-feedback-section" aria-labelledby="feedback-heading">
+      <div class="panel-heading admin-list-heading">
+        <div><span class="eyebrow text-green">MEMBER VOICES</span><h2 id="feedback-heading">User feedback</h2></div>
+        <span class="booking-count" id="feedback-count">0 messages</span>
+      </div>
+      <div id="admin-feedback" class="admin-feedback-list" aria-live="polite">
+        <div class="loading-state"><span class="spinner-border spinner-border-sm" role="status"></span> Loading feedback…</div>
+      </div>
+    </section>
+    <footer class="app-footer"><span>© <span id="year"></span> Cue Club</span><span>Staff dashboard</span></footer>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

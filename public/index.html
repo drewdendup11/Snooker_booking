@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <title>Book a table | Cue Club</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="app-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Cue Club</span></a>
+      <div class="header-user">
+        <span class="member-greeting">Hi, <strong id="member-name">Member</strong></span>
+        <button id="logout-button" class="btn btn-outline-dark btn-sm logout-button" type="button"><i class="bi bi-box-arrow-right"></i><span>Sign out</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container user-main">
+    <section class="welcome-banner">
+      <div class="welcome-copy">
+        <span class="eyebrow">THE TABLE IS YOURS</span>
+        <h1>Ready for your<br><span>next frame?</span></h1>
+        <p>Choose a table and a time. We'll take it from there.</p>
+      </div>
+      <div class="welcome-visual" aria-hidden="true">
+        <div class="visual-cue"></div><div class="visual-ball ball-eight">8</div><div class="visual-ball ball-red"></div>
+        <div class="visual-caption">YOUR GAME, YOUR TIME</div>
+      </div>
+      <div class="banner-orb"></div>
+    </section>
+
+    <div id="page-message" class="alert d-none mt-4" role="alert"></div>
+
+    <nav class="member-nav" aria-label="Member navigation">
+      <a href="#bookings"><i class="bi bi-calendar2-check"></i> My bookings</a>
+      <a href="/tournaments.html"><i class="bi bi-trophy"></i> Tournaments</a>
+      <a href="#feedback"><i class="bi bi-chat-left-text"></i> Share feedback</a>
+      <a href="#profile-settings"><i class="bi bi-person-gear"></i> Profile settings</a>
+    </nav>
+
+    <div class="row g-4 dashboard-grid" id="bookings">
+      <section class="col-lg-5">
+        <div class="panel-card booking-card">
+          <div class="panel-heading">
+            <div><span class="eyebrow text-green">MAKE IT A MATCH</span><h2>Request a booking</h2></div>
+            <span class="heading-icon"><i class="bi bi-calendar2-plus"></i></span>
+          </div>
+          <p class="panel-intro">Pick the table and time that work for you.</p>
+          <form id="booking-form">
+            <label class="form-label" for="table-id">Choose a table</label>
+            <select class="form-select" id="table-id" name="tableId" required>
+              <option value="">Loading tables…</option>
+            </select>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6">
+                <label class="form-label" for="start-time">Starts</label>
+                <input class="form-control" id="start-time" name="startTime" type="datetime-local" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="end-time">Ends</label>
+                <input class="form-control" id="end-time" name="endTime" type="datetime-local" required>
+              </div>
+            </div>
+            <div class="booking-hint"><i class="bi bi-info-circle"></i> Sessions can be 30 minutes to 4 hours. Requests need club approval.</div>
+            <button class="btn btn-club w-100 mt-3" type="submit">Send booking request <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="member-note mt-3"><i class="bi bi-stars"></i><span><strong>Good to know</strong><br>Your time is held once the club approves your request.</span></div>
+      </section>
+
+      <section class="col-lg-7">
+        <div class="panel-card reservations-card">
+          <div class="panel-heading">
+            <div><span class="eyebrow text-green">YOUR CLUB CALENDAR</span><h2>My bookings</h2></div>
+            <span class="booking-count" id="booking-count">0 sessions</span>
+          </div>
+          <div id="my-bookings" class="booking-list" aria-live="polite">
+            <div class="loading-state"><span class="spinner-border spinner-border-sm" role="status"></span> Loading your bookings…</div>
+          </div>
+        </div>
+        <div class="club-perk mt-3">
+          <div class="perk-mark"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div><strong>Make every frame count.</strong><p>Arrive a few minutes early and we'll have your table ready.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="row g-4 member-tools">
+      <section class="col-lg-6" id="feedback">
+        <div class="panel-card">
+          <div class="panel-heading">
+            <div><span class="eyebrow text-green">HELP US IMPROVE</span><h2>Share feedback</h2></div>
+            <span class="heading-icon"><i class="bi bi-chat-left-text"></i></span>
+          </div>
+          <p class="panel-intro">Tell the club team about your experience or share an idea.</p>
+          <form id="feedback-form">
+            <label class="form-label" for="feedback-subject">Subject</label>
+            <input class="form-control" id="feedback-subject" name="subject" maxlength="120" required>
+            <label class="form-label mt-3" for="feedback-message">Your feedback</label>
+            <textarea class="form-control feedback-textarea" id="feedback-message" name="message" maxlength="2000" required></textarea>
+            <button class="btn btn-club w-100 mt-3" type="submit">Send feedback <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </section>
+      <section class="col-lg-6" id="profile-settings">
+        <div class="panel-card">
+          <div class="panel-heading">
+            <div><span class="eyebrow text-green">YOUR ACCOUNT</span><h2>Profile settings</h2></div>
+            <span class="heading-icon"><i class="bi bi-person-gear"></i></span>
+          </div>
+          <p class="panel-intro">Update your name, email, or password. Confirm your current password to save changes.</p>
+          <form id="profile-form">
+            <label class="form-label" for="profile-name">Name</label>
+            <input class="form-control" id="profile-name" name="name" maxlength="100" required>
+            <label class="form-label mt-3" for="profile-email">Email</label>
+            <input class="form-control" id="profile-email" name="email" type="email" maxlength="190" required>
+            <label class="form-label mt-3" for="profile-current-password">Current password</label>
+            <input class="form-control" id="profile-current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+            <label class="form-label mt-3" for="profile-new-password">New password <span class="optional-label">optional</span></label>
+            <input class="form-control" id="profile-new-password" name="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password">
+            <button class="btn btn-club w-100 mt-3" type="submit">Save profile settings</button>
+          </form>
+        </div>
+      </section>
+    </div>
+    <footer class="app-footer"><span>© <span id="year"></span> Cue Club</span><span>Good games. Good company.</span></footer>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
